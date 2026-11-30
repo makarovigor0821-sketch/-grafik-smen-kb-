@@ -225,7 +225,7 @@ private fun KbScheduleApp(prefs: android.content.SharedPreferences) {
                 Column(
                     Modifier.fillMaxWidth().weight(1f).background(Card, RoundedCornerShape(12.dp)).padding(5.dp)
                 ) {
-                    Row(Modifier.fillMaxWidth().height(42.dp)) {
+                    Row(Modifier.fillMaxWidth().height(36.dp)) {
                         Box(Modifier.width(190.dp).fillMaxHeight().border(0.5.dp, Color(0xFFE5E5E8)), contentAlignment = Alignment.CenterStart) {
                             Text("СОТРУДНИК", color = Muted, fontSize = 9.sp, fontWeight = FontWeight.Bold)
                         }
@@ -255,19 +255,19 @@ private fun KbScheduleApp(prefs: android.content.SharedPreferences) {
                                 val employeeId = employeeIds[index]
                                 val mode = employeeModes[employeeId] ?: 1
                                 Row(
-                                    Modifier.fillMaxWidth().height(46.dp).border(0.5.dp, Color(0xFFE5E5E8)).padding(horizontal = 4.dp, vertical = 2.dp),
+                                    Modifier.fillMaxWidth().height(38.dp).border(0.5.dp, Color(0xFFE5E5E8)).padding(horizontal = 4.dp, vertical = 1.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.Center) {
-                                        Text(name, fontWeight = FontWeight.Medium, fontSize = 11.sp, maxLines = 2, lineHeight = 13.sp)
+                                        Text(name, fontWeight = FontWeight.Medium, fontSize = 10.sp, maxLines = 1, lineHeight = 11.sp)
                                         Spacer(Modifier.height(1.dp))
                                         Box(
-                                            Modifier.fillMaxWidth().height(17.dp)
+                                            Modifier.fillMaxWidth().height(15.dp)
                                                 .background(Color(android.graphics.Color.parseColor(cellColors[mode] ?: if (mode == 1) "#FFC94A" else "#2384F5")), RoundedCornerShape(6.dp))
                                                 .clickable { employeeModes[employeeId] = if (mode == 1) 2 else 1; save() },
                                             contentAlignment = Alignment.Center
                                         ) {
-                                            Text("Смена", color = if (mode == 1) Ink else Color.White, fontSize = 9.sp, fontWeight = FontWeight.Bold)
+                                            Text("Смена", color = if (mode == 1) Ink else Color.White, fontSize = 8.sp, fontWeight = FontWeight.Bold)
                                         }
                                     }
                                     IconButton(onClick = { deleteIndex = index }, modifier = Modifier.size(22.dp)) {
@@ -278,7 +278,7 @@ private fun KbScheduleApp(prefs: android.content.SharedPreferences) {
                         }
                         Column(Modifier.weight(1f)) {
                             names.forEachIndexed { index, name ->
-                                Row(Modifier.fillMaxWidth().height(46.dp)) {
+                                Row(Modifier.fillMaxWidth().height(38.dp)) {
                                     for (day in 1..month.lengthOfMonth()) {
                                         val key = employeeIds[index] + "-" + month.year + "-" + month.monthValue + "-" + day
                                         val shiftType = cellTypes[key] ?: 0
